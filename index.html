@@ -18,9 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306202a'/%3E%3Cpath d='M6 21c4-9 8-12 10-13 2 1 6 4 10 13-3-3-6-4-10-4s-7 1-10 4z' fill='%23e8b08a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/arco-veleros-tall.jpg" media="(max-aspect-ratio: 5/8)">
-<link rel="preload" as="image" href="img/arco-veleros-wide.jpg" media="not all and (max-aspect-ratio: 5/8)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Marcellus&display=swap"></noscript>
+<link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 5/8)" imagesrcset="img/hero-tall-640.avif 640w, img/hero-tall-900.avif 900w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="not all and (max-aspect-ratio: 5/8)" imagesrcset="img/hero-1280.avif 1280w, img/hero-2000.avif 2000w" imagesizes="100vw" fetchpriority="high">
 <style>
 :root {
   --abyss: #06202a;
@@ -85,15 +86,16 @@ p { text-wrap: pretty; }
 .lang:active { transform: scale(.96); }
 
 /* hero */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px var(--pad) clamp(24px, 4vw, 48px); color: var(--white); background: var(--abyss); overflow: hidden; isolation: isolate; }
-.hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; z-index: -2; animation: settle 2.2s var(--out) both; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px var(--pad) clamp(24px, 4vw, 48px); color: var(--white); background: var(--abyss) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAACCgAwAEAAAAAQAAABUAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIABUAIAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAMDAwMDAwUDAwUHRQUFB0nHR0dHScxJycnJycxOzExMTExMTs7Ozs7Ozs7R0dHR0dHU1NTU1NdXV1dXV1dXV1d/9sAQwEODw8YFhgoFhYoYUI2QmFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFh/9oADAMBAAIRAxEAAAF0SsEUvj0xVfnsmGUtlXPg3//aAAgBAQABBQLF4sJYDRMuvMUSZZC41yB1deyFEP8A/9oACAEDEQE/ARFA0D//2gAIAQIRAT8BtvX/2gAIAQEABj8C+4S6ni/R8fu//8QAMxABAAMAAgICAgIDAQEAAAILAREAITFBUWFxgZGhscHw0RDh8SAwQFBgcICQoLDA0OD/2gAIAQEAAT8hLP8AoQuJHrxZxOWUsJPhcLR7oqObvl/4H//aAAwDAQACEQMRAAAQVfE4/8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8QDe4I8f/aAAgBAhEBPxBf0leN/9oACAEBAAE/EE8Xr/4nSBTETy9eqxqjgwD180CYNlzQwD7FPLdKbCiW+6AEzB/F/9k=) 50% 62% / cover; overflow: hidden; isolation: isolate; }
+@media (max-aspect-ratio: 5/8) { .hero { background-image: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABigAwAEAAAAAQAAACYAAAAA/8AAEQgAJgAYAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMADAwMDAwMFAwMFB0UFBQdJx0dHR0nMScnJycnMTsxMTExMTE7Ozs7Ozs7O0dHR0dHR1NTU1NTXV1dXV1dXV1dXf/bAEMBDg8PGBYYKBYWKGFCNkJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYf/dAAQAAv/aAAwDAQACEQMRAD8A1ViqZYqmllgtsecwGTirkaK6hlOQehFaORioFRYqk8qr4ip3l1PMXyn/0Mi3vJLt2uZ2ysmVb2q/pusyWR2HMiHI2+hrnlkCnA6Z6Vo21xFCQZCBnpUcmtyufS1jXutcurlv3JKIOgHWqX9pXn99/wBaifU4k+6u5s44Bx9c03+1D/zzp2DmP//R4cMc4px8tiN4zxTB978aD94fQ1RBMYosZApPLi9DUn8NNpAf/9k=); } }
+.trip figure picture, .passage picture { display: contents; }
+.hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; z-index: -2; animation: settle 1.4s var(--out) both; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,22,30,.58) 0%, rgba(4,22,30,.08) 30%, rgba(4,22,30,.18) 52%, rgba(4,22,30,.86) 100%); }
 .hero h1 { font-size: clamp(46px, 7.2vw, 108px); line-height: 1.02; letter-spacing: -.012em; max-width: 12em; text-shadow: 0 1px 24px rgba(4,22,30,.35); }
-.hero h1 span { display: block; animation: rise 900ms var(--out) both; }
-.hero h1 span:nth-child(1) { animation-delay: 150ms; }
-.hero h1 span:nth-child(2) { animation-delay: 240ms; }
-.hero__sub { margin-top: 20px; max-width: 34em; font-size: clamp(17px, 1.5vw, 20px); animation: rise 900ms var(--out) 340ms both; }
-.dock { margin-top: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: 1.4fr 1.1fr .9fr auto; align-items: stretch; background: var(--white); color: var(--ink); border-radius: 4px; box-shadow: 0 24px 60px -24px rgba(2,16,22,.55); animation: rise 900ms var(--out) 440ms both; }
+.hero h1 span { display: block; animation: rise 500ms var(--out) both; }
+.hero h1 span:nth-child(2) { animation-delay: 60ms; }
+.hero__sub { margin-top: 20px; max-width: 34em; font-size: clamp(17px, 1.5vw, 20px); animation: rise 500ms var(--out) 110ms both; }
+.dock { margin-top: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: 1.4fr 1.1fr .9fr auto; align-items: stretch; background: var(--white); color: var(--ink); border-radius: 4px; box-shadow: 0 24px 60px -24px rgba(2,16,22,.55); animation: rise 500ms var(--out) 160ms both; }
 .cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 14px 24px; min-width: 0; border-right: 1px solid var(--line); }
 .cell > label, .cell > .cell__label { font-size: 13px; color: var(--soft); font-weight: 500; }
 .dock select, .dock input[type="date"] { border: 0; background-color: transparent; width: 100%; min-height: 34px; font-size: 17px; font-weight: 500; cursor: pointer; }
@@ -243,7 +245,9 @@ legend { margin-bottom: 8px; }
 <main>
   <section class="hero" aria-labelledby="h1">
     <picture>
-      <source media="(max-aspect-ratio: 5/8)" srcset="img/arco-veleros-tall.jpg" width="1000" height="1599">
+      <source media="(max-aspect-ratio: 5/8)" type="image/avif" srcset="img/hero-tall-640.avif 640w, img/hero-tall-900.avif 900w" sizes="100vw">
+      <source media="(max-aspect-ratio: 5/8)" srcset="img/arco-veleros-tall.jpg">
+      <source type="image/avif" srcset="img/hero-1280.avif 1280w, img/hero-2000.avif 2000w" sizes="100vw">
       <img src="img/arco-veleros-wide.jpg" alt="Sailing yachts anchored off the Arch of Cabo San Lucas in late afternoon light" data-es-alt="Veleros anclados frente al Arco de Cabo San Lucas con luz de la tarde" width="2400" height="1599" fetchpriority="high">
     </picture>
     <h1 id="h1"><span data-es="Un día privado en el mar,">A private day at sea,</span><span data-es="más allá del Arco">out past the Arch</span></h1>
@@ -281,7 +285,7 @@ legend { margin-bottom: 8px; }
     </div>
 
     <article class="trip">
-      <figure data-open="yacht"><img src="img/yate.jpg" alt="A white yacht seen from above on deep green water" data-es-alt="Un yate blanco visto desde arriba sobre agua verde profundo" width="1800" height="1011" loading="lazy"></figure>
+      <figure data-open="yacht"><picture><source type="image/avif" srcset="img/yate-800.avif 800w, img/yate-1400.avif 1400w" sizes="(max-width: 1023px) 100vw, 66vw"><img src="img/yate-1200.jpg" alt="A white yacht seen from above on deep green water" data-es-alt="Un yate blanco visto desde arriba sobre agua verde profundo" width="1800" height="1011" loading="lazy" decoding="async"></picture></figure>
       <div class="trip__text">
         <h3 data-es="Día en yate privado">Private yacht day</h3>
         <p data-es="Cubierta para tomar el sol, paradas para nadar y la ruta que tu grupo quiera.">Sun on deck, stops to swim and a route your group chooses.</p>
@@ -291,7 +295,7 @@ legend { margin-bottom: 8px; }
     </article>
 
     <article class="trip">
-      <figure data-open="sunset"><img src="img/atardecer.jpg" alt="The bow of a boat heading toward the setting sun" data-es-alt="La proa de una embarcación rumbo al atardecer" width="1800" height="1200" loading="lazy"></figure>
+      <figure data-open="sunset"><picture><source type="image/avif" srcset="img/atardecer-800.avif 800w, img/atardecer-1400.avif 1400w" sizes="(max-width: 1023px) 100vw, 66vw"><img src="img/atardecer-1200.jpg" alt="The bow of a boat heading toward the setting sun" data-es-alt="La proa de una embarcación rumbo al atardecer" width="1800" height="1200" loading="lazy" decoding="async"></picture></figure>
       <div class="trip__text">
         <h3 data-es="Navegación al atardecer">Golden hour cruise</h3>
         <p data-es="Salir cuando baja el calor y volver con las luces de la marina encendidas.">Head out as the heat drops and come back to the marina lights.</p>
@@ -301,7 +305,7 @@ legend { margin-bottom: 8px; }
     </article>
 
     <article class="trip">
-      <figure data-open="whales"><img src="img/ballena.jpg" alt="A humpback whale tail rising from blue water" data-es-alt="La cola de una ballena jorobada sobre el agua azul" width="1800" height="899" loading="lazy"></figure>
+      <figure data-open="whales"><picture><source type="image/avif" srcset="img/ballena-800.avif 800w, img/ballena-1400.avif 1400w" sizes="(max-width: 1023px) 100vw, 66vw"><img src="img/ballena-1200.jpg" alt="A humpback whale tail rising from blue water" data-es-alt="La cola de una ballena jorobada sobre el agua azul" width="1800" height="899" loading="lazy" decoding="async"></picture></figure>
       <div class="trip__text">
         <h3 data-es="Temporada de ballenas">Whale season</h3>
         <p data-es="Jorobadas frente a la costa. El avistamiento depende de la naturaleza.">Humpbacks off the coast. Sightings depend on nature.</p>
@@ -312,7 +316,7 @@ legend { margin-bottom: 8px; }
   </section>
 
   <section class="passage" aria-labelledby="pass-h">
-    <img src="img/lands-end.jpg" alt="Aerial view of the rock formations and beaches at Land's End, Cabo San Lucas" data-es-alt="Vista aérea de las rocas y playas del fin de la tierra en Cabo San Lucas" width="1800" height="1013" loading="lazy">
+    <picture><source type="image/avif" srcset="img/lands-end-800.avif 800w, img/lands-end-1400.avif 1400w" sizes="100vw"><img src="img/lands-end-1200.jpg" alt="Aerial view of the rock formations and beaches at Land's End, Cabo San Lucas" data-es-alt="Vista aérea de las rocas y playas del fin de la tierra en Cabo San Lucas" width="1800" height="1013" loading="lazy" decoding="async"></picture>
     <h2 id="pass-h" data-es="Donde el Mar de Cortés se encuentra con el Pacífico">Where the Sea of Cortez meets the Pacific</h2>
   </section>
 
